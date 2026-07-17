@@ -67,7 +67,7 @@ jobs:
 
       - name: Install dependencies
         if: github.event.pull_request.state == 'open'
-        run: pnpm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build
         if: github.event.pull_request.state == 'open'

@@ -141,7 +141,7 @@ jobs:
 
       - name: Install dependencies
         if: steps.shape.outputs.proceed == 'true' && steps.preflight.outputs.refused != 'true'
-        run: pnpm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build
         if: steps.shape.outputs.proceed == 'true' && steps.preflight.outputs.refused != 'true'
