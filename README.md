@@ -2,6 +2,32 @@
 
 Release Assurance Autopilot giúp đội phần mềm kiểm chứng một thay đổi từ yêu cầu đến bằng chứng và khuyến nghị phát hành, với human-in-the-loop tại các hành động rủi ro.
 
+## Phase 0
+
+Phase 0 freezes the MVP contract and public repository baseline for issue #3.
+
+- [Frozen demo contract](./docs/demo-contract.md)
+- [Architecture and proof checklist](./docs/architecture-proof-checklist.md)
+- [Secret rules](./docs/secret-rules.md)
+- Required credential names are documented in [`.env.example`](./.env.example)
+
+The judge-visible demo scenario is Reference Shop release evidence pack `RAS-VN-0B6S0`. The MVP must produce a release-readiness recommendation, distinguish mocked evidence from live integrations, and require human approval before risky external actions.
+
+## Quickstart
+
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm verify:phase0
+pnpm secret:scan
+pnpm lint
+pnpm dev
+```
+
+Use empty values in `.env.local` for the deterministic fixture path. Add real credentials only when testing live Qwen, GitHub, or Alibaba Cloud integrations.
+
+## Project References
+
 - [Project overview và lộ trình xây dựng](./PROJECT_OVERVIEW.md)
 - [Ngôn ngữ domain](./CONTEXT.md)
 - [ADR 001 — Tổng quan ban đầu](./docs/adr/001-proj-overview.md)
