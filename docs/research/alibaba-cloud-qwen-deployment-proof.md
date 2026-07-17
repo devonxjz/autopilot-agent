@@ -29,6 +29,71 @@ for the MVP. GitHub Actions may run Playwright and provide its output, but the
 public orchestration API, approval state, Qwen call, and Evidence store remain
 on Alibaba Cloud.
 
+## Organizer-provided submission requirements
+
+The organizer-provided
+[Proof of Deploy 1 Pager](sources/qwen-cloud-global-ai-hackathon-proof-of-deploy-one-pager.txt)
+was added verbatim on 2026-07-17 (SHA-256
+`28ebfd5c6a69a1edd1e50095c8205c73f01e1c1ba8ed8a3e854eb3f4c3ef3eb4`).
+It contains sample placeholders such as `sk-your-key-here`, but a secret scan
+found no real credential. This source defines event/submission expectations; it
+does not replace current Alibaba Cloud API documentation.
+
+The submission must include:
+
+- A public, open-source repository containing all source, assets, and
+  instructions, with a recognized root `LICENSE` visible on the repository
+  page.
+- A one-to-three-minute demo video showing the agent in action.
+- An architecture diagram and a written feature/functionality summary.
+- Screenshot-based proof that the backend is running on Alibaba Cloud. The
+  sample calls for the running project's Workbench Overview.
+- Original work: open-source frameworks are allowed, but direct cloning of
+  another repository as the submission is not.
+
+Judging is weighted 30% Innovation & AI Creativity, 30% Technical Depth &
+Engineering, 25% Problem Value & Impact, and 15% Presentation &
+Documentation. The demo should therefore spend most of its limited time on the
+non-trivial end-to-end behavior and Qwen/tool integration, while still making
+the architecture and business value legible.
+
+### Reconciliation with current documentation and prior requirements
+
+- The one-pager distinguishes pay-as-you-go keys (`sk-...`) at
+  `dashscope-intl.aliyuncs.com/compatible-mode/v1` from Token Plan keys
+  (`sk-sp-...`) at
+  `token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1`, warns
+  that mixing modes returns `401 InvalidApiKey`, and limits Token Plan to
+  interactive development tools. This agrees with the current restriction
+  against Token Plan for custom backend scripts, so this backend must use a
+  pay-as-you-go/free-quota key.
+- The one-pager's generic `dashscope-intl` pay-as-you-go URL differs from the
+  current official Singapore documentation, which gives a workspace-scoped
+  `https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1`
+  URL. Use the base URL shown for the actual key/workspace in Model Studio,
+  configure it through `DASHSCOPE_BASE_URL`, and test it before the demo.
+  Never infer compatibility from a key prefix alone.
+- The one-pager says all new accounts receive “70M+ tokens.” Current official
+  documentation describes model- and account-specific quotas and expiry.
+  Treat the console's current quota as authoritative and keep the recorded
+  fallback; do not budget around the 70M claim.
+- The user-provided event requirement asks for a repository code link, while
+  the one-pager asks for a deployment screenshot. Provide **both**: the
+  commit-pinned FC/Qwen/OSS links and live `X-Fc-Request-Id` proof described
+  below, plus an Alibaba Cloud screenshot showing the active Function Compute
+  deployment and correlated SLS invocation. If organizers require the literal
+  ECS/SAS Workbench screenshot rather than equivalent FC console proof, confirm
+  that interpretation with them; do not add an unnecessary VM only for a
+  screenshot.
+- The one-pager states a final submission deadline of **July 9, 2026 at 2 PM
+  PT**, followed by judging from July 10 through July 31. That deadline is
+  already past as of this research update (July 17, 2026). Confirm whether an
+  extension, late-submission path, or different event date applies before
+  treating the three-day plan as a valid submission schedule.
+
+These organizer requirements strengthen the proof package but do not change
+the Function Compute + ACR + OSS + SLS + Model Studio architecture decision.
+
 ## Minimal topology
 
 ```mermaid
