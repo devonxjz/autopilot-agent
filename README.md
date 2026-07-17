@@ -8,6 +8,7 @@ Phase 0 freezes the MVP contract and public repository baseline for issue #3.
 
 - [Frozen demo contract](./docs/demo-contract.md)
 - [Architecture and proof checklist](./docs/architecture-proof-checklist.md)
+- [Architecture diagram source](./docs/architecture.mmd)
 - [Secret rules](./docs/secret-rules.md)
 - Required credential names are documented in [`.env.example`](./.env.example)
 

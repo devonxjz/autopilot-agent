@@ -8,8 +8,10 @@ const checks = [
     file: "docs/demo-contract.md",
     needles: [
       "Judge-visible Scenario",
+      "Fixture Input",
       "Reference Shop",
       "RAS-VN-0B6S0",
+      "Pass and Fail Definitions",
       "MVP Acceptance Checklist",
       "Mock and Real Boundaries",
     ],
@@ -20,7 +22,28 @@ const checks = [
   },
   {
     file: "docs/architecture-proof-checklist.md",
-    needles: ["Alibaba and Qwen Alignment", "Submission Artifact Ownership", "#11"],
+    needles: [
+      "Alibaba and Qwen Alignment",
+      "Submission Artifact Ownership",
+      "Screenshot Names and Redactions",
+      "Submission Checklist",
+      "372ed6a500f754f465413fe763ecb9c036ffcb68",
+      "d2ade641a756eb3448f6765b8432dff48b4849db",
+      "#11",
+    ],
+  },
+  {
+    file: "docs/architecture.mmd",
+    needles: [
+      "flowchart LR",
+      "Judge Browser",
+      "Next.js App",
+      "Alibaba FC3 Backend",
+      "Qwen Model Studio",
+      "Alibaba OSS Evidence Store",
+      "Alibaba SLS Logs",
+      "Alibaba ACR Image",
+    ],
   },
   {
     file: ".env.example",
