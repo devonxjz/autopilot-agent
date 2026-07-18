@@ -12,6 +12,7 @@
     "verify:phase0": "node scripts/verify-phase0.mjs",
     "verify:issue16": "node --experimental-strip-types scripts/verify-issue16.mjs",
     "verify:qwen": "node scripts/verify-qwen-gateway.mjs",
+    "verify:issue18": "tsc --project tsconfig.issue18.json && node --test \"dist-issue18/**/*.test.js\"",
     "smoke:qwen": "node scripts/qwen-smoke.mjs",
     "verify:phase1": "node scripts/verify-phase1.mjs",
     "verify:phase1:live:qwen": "node scripts/verify-phase1.mjs --live-qwen",
