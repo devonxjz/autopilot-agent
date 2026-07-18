@@ -40,7 +40,7 @@ export default function Home() {
   }
 
   function checkout() {
-    setConfirmationTotal(total);
+    setConfirmationTotal(subtotal);
   }
 
   return (
