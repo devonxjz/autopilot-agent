@@ -90,3 +90,13 @@ Run the issue #18 verification locally:
 ```bash
 pnpm verify:issue18
 ```
+
+## GitHub PR Change Ingestion
+
+Issue #19 adds a server-side GitHub Pull Request ingestion path that validates supported repository URLs, resolves immutable PR metadata, stores a sanitized Change snapshot, and checks out the exact head commit in a unique temporary workspace. The GitHub token remains a server-side input and is not included in the Change snapshot.
+
+Run the issue #19 verification locally:
+
+```bash
+pnpm verify:issue19
+```

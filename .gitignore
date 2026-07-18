@@ -23,6 +23,7 @@
 /build
 /dist
 /dist-issue18
+/dist-issue19
 
 # misc
 .DS_Store
