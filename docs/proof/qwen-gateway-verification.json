@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "structured JSON validated",
+    "tool/function calling metadata parsed",
+    "tool-only response parsed",
+    "tool argument schema validated",
+    "timeout/retry/token budget configured",
+    "token-plan key marker rejected for pay-as-you-go compatible endpoint",
+    "invalid output bounded by schema validation failure",
+    "sanitized decision log contains no credential"
+  ],
+  "model": "qwen-plus",
+  "usage": {
+    "promptTokens": 12,
+    "completionTokens": 8,
+    "totalTokens": 20
+  },
+  "log": {
+    "provider": "qwen",
+    "model": "qwen-plus",
+    "latencyMs": 45,
+    "usage": {
+      "promptTokens": 12,
+      "completionTokens": 8,
+      "totalTokens": 20
+    },
+    "decisionSummary": "QWEN_API_KEY=[REDACTED] release decision",
+    "toolCalls": [
+      "record_evidence"
+    ]
+  }
+}
