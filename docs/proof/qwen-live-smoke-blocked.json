@@ -1,5 +1,0 @@
-{
-  "status": "blocked",
-  "reason": "Alibaba Cloud Model Studio returned HTTP 401 invalid_api_key for the configured QWEN_API_KEY against https://dashscope-intl.aliyuncs.com/compatible-mode/v1.",
-  "requiredCommand": "pnpm run smoke:qwen with a pay-as-you-go or free-quota Model Studio API key from the same endpoint region/workspace"
-}

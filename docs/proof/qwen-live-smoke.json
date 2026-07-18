@@ -1,0 +1,30 @@
+{
+  "model": "qwen-plus",
+  "latencyMs": 2019,
+  "usage": {
+    "promptTokens": 56,
+    "completionTokens": 38,
+    "totalTokens": 94
+  },
+  "response": {
+    "recommendation": "investigate",
+    "riskScore": 75,
+    "evidence": [
+      "Unusual outbound traffic detected",
+      "Multiple failed login attempts"
+    ]
+  },
+  "log": {
+    "provider": "qwen",
+    "model": "qwen-plus",
+    "latencyMs": 2020,
+    "usage": {
+      "promptTokens": 56,
+      "completionTokens": 38,
+      "totalTokens": 94
+    },
+    "decisionSummary": "Live Qwen structured-response smoke test",
+    "toolCalls": []
+  },
+  "credentialLeakCheck": "passed"
+}
