@@ -28,6 +28,24 @@ pnpm dev
 
 Use empty values in `.env.local` for the deterministic fixture path. Add real credentials only when testing live Qwen, GitHub, or Alibaba Cloud integrations.
 
+## Issue 16 Proof
+
+The backend exposes `GET /api/proof/health` to report OSS/SLS readiness, emit a correlated `proof.health` log event, and surface the incoming Function Compute request ID without returning secrets.
+
+- [OSS/SLS proof and retention procedure](./docs/proof/issue-16/alibaba-oss-sls-retention.md)
+
+Run the static proof check locally:
+
+```bash
+pnpm verify:issue16
+```
+
+Run the live OSS and SLS proof only in an Alibaba-configured environment:
+
+```bash
+pnpm verify:issue16 -- --live --live-sls
+```
+
 ## Project References
 
 - [Project overview và lộ trình xây dựng](./PROJECT_OVERVIEW.md)

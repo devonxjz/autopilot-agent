@@ -10,6 +10,7 @@
     "test:e2e": "playwright test",
     "test:e2e:checkout": "playwright test tests/e2e/checkout-coupon.spec.ts",
     "verify:phase0": "node scripts/verify-phase0.mjs",
+    "verify:issue16": "node --experimental-strip-types scripts/verify-issue16.mjs",
     "verify:qwen": "node scripts/verify-qwen-gateway.mjs",
     "smoke:qwen": "node scripts/qwen-smoke.mjs",
     "secret:scan": "node scripts/secret-scan.mjs",
