@@ -1,0 +1,5 @@
+{
+  "status": "blocked",
+  "reason": "Missing QWEN_API_KEY or DASHSCOPE_API_KEY in local environment; live Alibaba Cloud Model Studio smoke test was not run.",
+  "requiredCommand": "QWEN_API_KEY=<server-side-secret> pnpm run smoke:qwen"
+}
