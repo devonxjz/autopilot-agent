@@ -10,6 +10,7 @@ Phase 0 freezes the MVP contract and public repository baseline for issue #3.
 - [Architecture and proof checklist](./docs/architecture-proof-checklist.md)
 - [Architecture diagram source](./docs/architecture.mmd)
 - [Secret rules](./docs/secret-rules.md)
+- [Alibaba FC3 deployment runbook](./docs/fc3-deployment.md)
 - Required credential names are documented in [`.env.example`](./.env.example)
 
 The judge-visible demo scenario is Reference Shop release evidence pack `RAS-VN-0B6S0`. The MVP must produce a release-readiness recommendation, distinguish mocked evidence from live integrations, and require human approval before risky external actions.
