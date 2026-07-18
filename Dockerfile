@@ -4,7 +4,7 @@ FROM node:22.13.1-bookworm-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
+RUN npm install --global pnpm@9.15.9
 WORKDIR /app
 
 FROM base AS deps
