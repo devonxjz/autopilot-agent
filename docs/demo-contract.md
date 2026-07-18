@@ -10,10 +10,10 @@ Reference Shop is a small commerce team preparing to release a Vietnamese checko
 - Fixture id: `RAS-VN-0B6S0`.
 - Known-regression PR fixture: https://github.com/devonxjz/autopilot-agent/pull/36.
 - Known-regression branch: `reference-shop/checkout-regression-pr`.
-- Immutable commit input: `dbbb1694b498b4ff6c4e2affacc3104d57e4182a`.
+- Immutable commit input: `PENDING_REPIN_AFTER_PRIVATE_FIX_REBASE`.
 - Normalized criteria: evidence must cover checkout total calculation, Vietnamese locale display, regression reproduction, and remediation verification.
 - Expected regression signal: `pnpm test:e2e:checkout` fails because checkout confirmation shows `270.000 ₫` instead of the coupon-adjusted `243.000 ₫`.
-- Known-good expected fix: retained in `docs/proof/issue-13-known-good-fix.patch` for evaluator proof only; do not include this file in remediation-agent prompts.
+- Known-good expected fix: retained as a private maintainer artifact outside the repository and outside remediation-agent prompts. The fix content is intentionally not present in this repo or fixture PR diff.
 
 The three-minute demo must show the agent:
 
