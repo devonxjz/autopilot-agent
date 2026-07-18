@@ -2,7 +2,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadQwenGatewayModule } from "./load-qwen-gateway.mjs";
 
-loadEnvFile(process.env.QWEN_ENV_FILE);
+loadEnvFiles([
+  process.env.QWEN_ENV_FILE,
+  ".env.local",
+  ".env",
+].filter(Boolean));
 
 if (!process.env.QWEN_API_KEY && !process.env.DASHSCOPE_API_KEY) {
   console.error("Missing QWEN_API_KEY. Skipping live Qwen smoke test.");
@@ -83,23 +87,25 @@ function redact(value, secret) {
     .replace(/dashscope[A-Za-z0-9._~+/=-]{8,}/gi, "dashscope[REDACTED]");
 }
 
-function loadEnvFile(path) {
-  if (!path || !existsSync(path)) {
-    return;
-  }
-
-  const contents = readFileSync(path, "utf8");
-  for (const line of contents.split(/\r?\n/)) {
-    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-    if (!match) {
+function loadEnvFiles(paths) {
+  for (const path of paths) {
+    if (!path || !existsSync(path)) {
       continue;
     }
 
-    const [, key, rawValue] = match;
-    if (process.env[key]) {
-      continue;
-    }
+    const contents = readFileSync(path, "utf8");
+    for (const line of contents.split(/\r?\n/)) {
+      const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (!match) {
+        continue;
+      }
 
-    process.env[key] = rawValue.replace(/^['"]|['"]$/g, "");
+      const [, key, rawValue] = match;
+      if (process.env[key]) {
+        continue;
+      }
+
+      process.env[key] = rawValue.replace(/^['"]|['"]$/g, "");
+    }
   }
 }

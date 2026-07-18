@@ -18,7 +18,7 @@
   "log": {
     "provider": "qwen",
     "model": "qwen-plus",
-    "latencyMs": 118,
+    "latencyMs": 35,
     "usage": {
       "promptTokens": 12,
       "completionTokens": 8,
