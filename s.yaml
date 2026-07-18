@@ -1,0 +1,41 @@
+edition: 3.0.0
+name: autopilot-agent
+access: default
+
+vars:
+  region: ap-southeast-1
+  functionName: autopilot-agent-api
+  imageUri: ${env('ACR_IMAGE_URI')}
+  commitSha: ${env('APP_COMMIT_SHA')}
+
+resources:
+  api:
+    component: fc3
+    props:
+      region: ${vars.region}
+      functionName: ${vars.functionName}
+      runtime: custom-container
+      description: Autopilot Agent Next.js backend container
+      timeout: 30
+      memorySize: 1024
+      cpu: 0.5
+      diskSize: 512
+      code: .
+      environmentVariables:
+        APP_ENV: production
+        APP_COMMIT_SHA: ${vars.commitSha}
+        ALIBABA_CLOUD_REGION: ${vars.region}
+        GITHUB_REPOSITORY: devonxjz/autopilot-agent
+        QWEN_BASE_URL: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+        QWEN_MODEL: qwen-plus
+      customContainerConfig:
+        image: ${vars.imageUri}
+        webServerMode: true
+        port: 3000
+      triggers:
+        - triggerName: http
+          triggerType: http
+          qualifier: LATEST
+          triggerConfig:
+            authType: anonymous
+            disableURLInternet: false

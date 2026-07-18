@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint",
     "test:e2e": "playwright test",
     "test:e2e:checkout": "playwright test tests/e2e/checkout-coupon.spec.ts",
@@ -13,7 +13,9 @@
     "verify:issue16": "node --experimental-strip-types scripts/verify-issue16.mjs",
     "verify:qwen": "node scripts/verify-qwen-gateway.mjs",
     "smoke:qwen": "node scripts/qwen-smoke.mjs",
-    "secret:scan": "node scripts/secret-scan.mjs"
+    "secret:scan": "node scripts/secret-scan.mjs",
+    "deploy:image:build": "node scripts/build-fc3-image.mjs",
+    "deploy:fc3": "node scripts/deploy-fc3.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

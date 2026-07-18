@@ -20,3 +20,7 @@
 | `ALIBABA_CLOUD_REGION` | Deployment region | Final proof |
 | `ALIBABA_CLOUD_ACCESS_KEY_ID` | Alibaba Cloud deploy identity | Final proof |
 | `ALIBABA_CLOUD_ACCESS_KEY_SECRET` | Alibaba Cloud deploy secret | Final proof |
+| `ACR_IMAGE_REPOSITORY` | Untagged ACR repository URI | FC3 image build and push |
+| `ACR_IMAGE_URI` | Immutable ACR image URI with commit SHA tag | FC3 deploy |
+| `APP_COMMIT_SHA` | Deployed source commit SHA | Health endpoint and immutable image tag |
+| `APP_ENV` | Runtime environment label | Health endpoint |

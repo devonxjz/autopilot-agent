@@ -1,0 +1,47 @@
+name: Container Smoke
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+
+jobs:
+  container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: |
+          docker build \
+            --platform linux/amd64 \
+            --build-arg APP_COMMIT_SHA="${GITHUB_SHA}" \
+            -t autopilot-agent:"${GITHUB_SHA}" \
+            .
+
+      - name: Run container
+        run: |
+          docker run \
+            --detach \
+            --name autopilot-agent \
+            --publish 3000:3000 \
+            --env APP_COMMIT_SHA="${GITHUB_SHA}" \
+            --env APP_ENV=ci \
+            --env ALIBABA_CLOUD_REGION=ap-southeast-1 \
+            autopilot-agent:"${GITHUB_SHA}"
+
+      - name: Verify health endpoint
+        run: |
+          for attempt in $(seq 1 30); do
+            response="$(curl -fsS http://127.0.0.1:3000/api/health || true)"
+            if echo "$response" | grep -q "\"commit\":\"${GITHUB_SHA}\""; then
+              echo "$response"
+              exit 0
+            fi
+            sleep 1
+          done
+
+          docker logs autopilot-agent
+          exit 1
