@@ -1,0 +1,10 @@
+diff --git a/app/page.tsx b/app/page.tsx
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@
+-  function checkout() {
+-    setConfirmationTotal(subtotal);
+-  }
++  function checkout() {
++    setConfirmationTotal(total);
++  }
