@@ -15,12 +15,30 @@ Phase 0 freezes the MVP contract and public repository baseline for issue #3.
 
 The judge-visible demo scenario is Reference Shop release evidence pack `RAS-VN-0B6S0`. The MVP must produce a release-readiness recommendation, distinguish mocked evidence from live integrations, and require human approval before risky external actions.
 
+## Phase 1
+
+Phase 1 gates the Reference Shop deterministic fixture and live cloud foundation for issue #17.
+
+- [Reference journey proof](./docs/proof/phase1/reference-journeys.md)
+- [Qwen gateway capture template](./docs/proof/phase1/qwen-gateway-proof.md)
+- [Alibaba Cloud capture template](./docs/proof/phase1/alibaba-cloud-proof.md)
+- [Health capture template](./docs/proof/phase1/health-proof.md)
+- [Gate comment draft](./docs/proof/phase1/gate-comment.md)
+
+Run the local Phase 1 evidence check before linking the gate comment:
+
+```bash
+pnpm verify:phase1
+pnpm verify:phase1:live:qwen
+```
+
 ## Quickstart
 
 ```bash
 pnpm install
 cp .env.example .env.local
 pnpm verify:phase0
+pnpm verify:phase1
 pnpm secret:scan
 pnpm lint
 pnpm dev

@@ -13,6 +13,8 @@
     "verify:issue16": "node --experimental-strip-types scripts/verify-issue16.mjs",
     "verify:qwen": "node scripts/verify-qwen-gateway.mjs",
     "smoke:qwen": "node scripts/qwen-smoke.mjs",
+    "verify:phase1": "node scripts/verify-phase1.mjs",
+    "verify:phase1:live:qwen": "node scripts/verify-phase1.mjs --live-qwen",
     "secret:scan": "node scripts/secret-scan.mjs",
     "deploy:image:build": "node scripts/build-fc3-image.mjs",
     "deploy:fc3": "node scripts/deploy-fc3.mjs"

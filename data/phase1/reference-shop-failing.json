@@ -1,0 +1,18 @@
+{
+  "name": "Reference Shop checkout regression failing fixture",
+  "fixtureId": "RAS-VN-0B6S0",
+  "expectedGate": "fail",
+  "evidenceChecks": [
+    "checkout-total-calculation",
+    "vietnamese-locale-display",
+    "regression-reproduction",
+    "remediation-verification"
+  ],
+  "findings": [
+    {
+      "id": "RS-FAIL-001",
+      "severity": "blocker",
+      "summary": "Regression reproduction is present but remediation verification does not clear the release gate."
+    }
+  ]
+}
