@@ -125,7 +125,8 @@ export function checkpointDigest(checkpoint: Omit<RunCheckpoint, "checksum">): s
 }
 
 export function withChecksum(checkpoint: RunCheckpoint): RunCheckpoint {
-  const { checksum: _checksum, ...withoutChecksum } = checkpoint;
+  const { checksum, ...withoutChecksum } = checkpoint;
+  void checksum;
   return {
     ...checkpoint,
     checksum: checkpointDigest(withoutChecksum),
@@ -133,7 +134,8 @@ export function withChecksum(checkpoint: RunCheckpoint): RunCheckpoint {
 }
 
 export function withCheckpointEvent(checkpoint: RunCheckpoint): RunCheckpoint {
-  const { checksum: _checksum, ...withoutChecksum } = checkpoint;
+  const { checksum, ...withoutChecksum } = checkpoint;
+  void checksum;
   const stateChecksum = checkpointDigest(withoutChecksum);
   const checkpointEventId = stableDigest({
     runId: checkpoint.run.id,

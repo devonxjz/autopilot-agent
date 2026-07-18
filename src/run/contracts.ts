@@ -36,7 +36,31 @@ export interface Change {
 export interface Plan {
   id: string;
   summary: string;
+  criteria: PlanCriterion[];
+  limits: PlanningLimits;
   tasks: Task[];
+}
+
+export interface PlanCriterion {
+  id: string;
+  description: string;
+}
+
+export interface PlanningLimits {
+  maxTasks: number;
+  maxModelCalls: number;
+  maxWallTimeMs: number;
+  maxEstimatedCostUsd: number;
+  maxTokens: number;
+}
+
+export type DeclaredTool = "git.diff" | "playwright.test";
+export type RetryClass = "none" | "idempotent" | "flaky-ui";
+export type RiskTier = "low" | "medium" | "high";
+
+export interface ExpectedEvidence {
+  kind: Evidence["kind"];
+  description: string;
 }
 
 export interface Task {
@@ -44,6 +68,12 @@ export interface Task {
   title: string;
   status: "PENDING" | "RUNNING" | "PASSED" | "FAILED" | "SKIPPED";
   dependsOn: TaskId[];
+  criteriaIds: string[];
+  allowedTools: DeclaredTool[];
+  expectedEvidence: ExpectedEvidence[];
+  timeoutMs: number;
+  retryClass: RetryClass;
+  riskTier: RiskTier;
 }
 
 export interface ToolInvocation {
