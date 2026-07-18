@@ -1,0 +1,127 @@
+export const RUN_STATES = [
+  "RECEIVED",
+  "PLANNING",
+  "EXECUTING",
+  "VERIFYING",
+  "FINALIZING",
+  "SUCCEEDED",
+  "FAILED",
+  "INCONCLUSIVE",
+] as const;
+
+export type RunState = (typeof RUN_STATES)[number];
+
+export type RunId = `run_${string}`;
+export type TaskId = `task_${string}`;
+export type InvocationId = `inv_${string}`;
+export type EvidenceId = `ev_${string}`;
+export type FindingId = `finding_${string}`;
+
+export interface Objective {
+  id: string;
+  summary: string;
+  repository: string;
+  issueNumber?: number;
+}
+
+export interface Change {
+  id: string;
+  title: string;
+  source: "github_pull_request" | "github_issue" | "local_patch";
+  reference: string;
+  baseSha?: string;
+  headSha?: string;
+}
+
+export interface Plan {
+  id: string;
+  summary: string;
+  tasks: Task[];
+}
+
+export interface Task {
+  id: TaskId;
+  title: string;
+  status: "PENDING" | "RUNNING" | "PASSED" | "FAILED" | "SKIPPED";
+  dependsOn: TaskId[];
+}
+
+export interface ToolInvocation {
+  id: InvocationId;
+  taskId?: TaskId;
+  tool: string;
+  inputDigest: string;
+  status: "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED";
+  startedAt: string;
+  completedAt?: string;
+}
+
+export interface Evidence {
+  id: EvidenceId;
+  taskId?: TaskId;
+  kind: "test_log" | "screenshot" | "artifact" | "human_note" | "policy_result";
+  uri: string;
+  checksum: string;
+  createdAt: string;
+}
+
+export interface Finding {
+  id: FindingId;
+  severity: "info" | "warning" | "blocking";
+  title: string;
+  evidenceIds: EvidenceId[];
+}
+
+export interface ReleaseRecommendation {
+  decision: "release" | "hold" | "manual_review";
+  rationale: string;
+  findingIds: FindingId[];
+  createdAt: string;
+}
+
+export interface AssuranceRun {
+  id: RunId;
+  state: RunState;
+  objective: Objective;
+  change?: Change;
+  plan?: Plan;
+  tasks: Task[];
+  invocations: ToolInvocation[];
+  evidence: Evidence[];
+  findings: Finding[];
+  releaseRecommendation?: ReleaseRecommendation;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface RunEvent {
+  id: string;
+  runId: RunId;
+  type: "RUN_CREATED" | "RUN_TRANSITIONED" | "RUN_CHECKPOINTED";
+  sequence: number;
+  checkpointVersion?: number;
+  occurredAt: string;
+  from?: RunState;
+  to: RunState;
+  reason?: string;
+}
+
+export interface RunCheckpoint {
+  schemaVersion: 1;
+  version: number;
+  run: AssuranceRun;
+  events: RunEvent[];
+  checksum: string;
+}
+
+export interface RunReadModel {
+  runId: RunId;
+  state: RunState;
+  objective: Objective;
+  version: number;
+  updatedAt: string;
+  taskSummary: Record<Task["status"], number>;
+  latestEvidence: Evidence[];
+  blockingFindings: Finding[];
+  releaseRecommendation?: ReleaseRecommendation;
+}
