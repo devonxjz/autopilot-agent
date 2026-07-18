@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:e2e": "playwright test",
+    "test:e2e:checkout": "playwright test tests/e2e/checkout-coupon.spec.ts",
     "verify:phase0": "node scripts/verify-phase0.mjs",
     "secret:scan": "node scripts/secret-scan.mjs"
   },
@@ -16,6 +18,7 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
