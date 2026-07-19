@@ -18,6 +18,7 @@
     "verify:issue21": "tsc --project tsconfig.issue21.json && node --test \"dist-issue21/**/*.test.js\" && node --experimental-strip-types scripts/verify-issue21.mjs",
     "verify:issue22": "tsc --project tsconfig.issue22.json && node --test \"dist-issue22/**/*.test.js\"",
     "verify:issue23": "rm -rf dist-issue23 && tsc --project tsconfig.issue23.json && node --test \"dist-issue23/**/*.test.js\" && node scripts/verify-issue23.mjs",
+    "verify:issue24": "tsc --project tsconfig.issue24.json && node --test \"dist-issue24/**/*.test.js\" && node scripts/verify-issue24.mjs",
     "smoke:qwen": "node scripts/qwen-smoke.mjs",
     "verify:phase1": "node scripts/verify-phase1.mjs",
     "verify:phase1:live:qwen": "node scripts/verify-phase1.mjs --live-qwen",

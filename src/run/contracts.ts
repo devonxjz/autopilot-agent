@@ -180,6 +180,50 @@ export interface ReleaseRecommendation {
   createdAt: string;
 }
 
+export interface RemediationPatchFile {
+  path: string;
+  additions: number;
+  deletions: number;
+}
+
+export interface ExpectedExternalAction {
+  type: "draft_pull_request";
+  repository: string;
+  baseBranch: string;
+  branchName: string;
+  title: string;
+}
+
+export interface RemediationProposal {
+  id: string;
+  runId: RunId;
+  findingId: FindingId;
+  baseCommit: string;
+  workspaceCommit: string;
+  status: "VERIFIED" | "REJECTED" | "FAILED_VERIFICATION";
+  summary: string;
+  diff: string;
+  diffChecksum: string;
+  files: RemediationPatchFile[];
+  beforeEvidenceIds: EvidenceId[];
+  afterEvidenceIds: EvidenceId[];
+  verificationResult: {
+    beforeStatus: "passed" | ToolFailureClass;
+    afterStatus: "passed" | ToolFailureClass;
+  };
+  provenance: {
+    requestedFrom: "qwen";
+    policyVersion: string;
+    workspaceId: string;
+    validatedAt: string;
+    appliedAt?: string;
+    noRemoteBranchBeforeApproval: boolean;
+    remoteBranchChecked: string;
+  };
+  expectedExternalAction: ExpectedExternalAction;
+  createdAt: string;
+}
+
 export interface AssuranceRun {
   id: RunId;
   state: RunState;
@@ -191,6 +235,7 @@ export interface AssuranceRun {
   evidence: Evidence[];
   findings: Finding[];
   releaseRecommendation?: ReleaseRecommendation;
+  remediationProposal?: RemediationProposal;
   createdAt: string;
   updatedAt: string;
 }
