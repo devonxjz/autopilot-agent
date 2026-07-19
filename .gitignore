@@ -16,6 +16,9 @@
 /test-results/
 /data/issue21-local-oss/
 /data/issue23-local-oss/
+/data/issue24-local-oss/
+/data/issue25-local-oss/
+/data/issue26-local-oss/
 
 # next.js
 /.next/
@@ -27,7 +30,11 @@
 /dist-issue18
 /dist-issue19
 /dist-issue21
+/dist-issue22
 /dist-issue23
+/dist-issue24
+/dist-issue25
+/dist-issue26
 
 # misc
 .DS_Store

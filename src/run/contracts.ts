@@ -224,6 +224,66 @@ export interface RemediationProposal {
   createdAt: string;
 }
 
+export interface ApprovalRequestBinding {
+  runId: RunId;
+  actor: string;
+  tool: string;
+  toolVersion: string;
+  repository: string;
+  baseCommit: string;
+  proposedBranch: string;
+  diffChecksum: string;
+  draftPullRequest: {
+    title: string;
+    baseBranch: string;
+    bodyChecksum: string;
+  };
+  expiresAt: string;
+  nonce: string;
+}
+
+export interface ApprovalDecision {
+  requestId: string;
+  actor: string;
+  decision: "APPROVED" | "REJECTED" | "EXPIRED" | "INVALIDATED";
+  reason: string;
+  decidedAt: string;
+  policyResult: {
+    status: "authorized" | "denied";
+    rationale: string;
+  };
+}
+
+export interface ApprovalRequest {
+  id: string;
+  binding: ApprovalRequestBinding;
+  bindingDigest: string;
+  status: "PENDING" | "APPROVED" | "REJECTED" | "EXPIRED" | "INVALIDATED" | "CONSUMED";
+  createdAt: string;
+  decision?: ApprovalDecision;
+  consumedAt?: string;
+}
+
+export interface PublicationResult {
+  idempotencyKey: string;
+  approvalRequestId: string;
+  status: "PUBLISHED" | "RECONCILED" | "REJECTED";
+  repository: string;
+  branchName: string;
+  baseCommit: string;
+  commitSha?: string;
+  pullRequestUrl?: string;
+  draft: boolean;
+  metadata: {
+    runId: RunId;
+    findingId: FindingId;
+    evidenceIds: EvidenceId[];
+    diffChecksum: string;
+    reconciledFromRemote: boolean;
+    createdAt: string;
+  };
+}
+
 export interface AssuranceRun {
   id: RunId;
   state: RunState;
@@ -236,6 +296,8 @@ export interface AssuranceRun {
   findings: Finding[];
   releaseRecommendation?: ReleaseRecommendation;
   remediationProposal?: RemediationProposal;
+  approvalRequests?: ApprovalRequest[];
+  publicationResults?: PublicationResult[];
   createdAt: string;
   updatedAt: string;
 }
