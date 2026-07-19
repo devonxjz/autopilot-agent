@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "dist/**",
     "dist-issue18/**",
     "dist-issue19/**",
+    "dist-issue21/**",
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",

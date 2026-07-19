@@ -14,6 +14,7 @@
 /coverage
 /playwright-report/
 /test-results/
+/data/issue21-local-oss/
 
 # next.js
 /.next/
@@ -24,6 +25,7 @@
 /dist
 /dist-issue18
 /dist-issue19
+/dist-issue21
 
 # misc
 .DS_Store
