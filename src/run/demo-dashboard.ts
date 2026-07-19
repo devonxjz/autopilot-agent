@@ -88,6 +88,13 @@ export interface DashboardRun {
     draftPrUrl?: string;
     canonical: boolean;
   };
+  gateComment: {
+    body: string;
+    runUrl: string;
+    evidenceUrls: string[];
+    slsUrl: string;
+    draftPrUrl: string;
+  };
   states: Array<{ state: DashboardRunState; label: string; description: string }>;
 }
 
@@ -148,7 +155,16 @@ export function getDemoDashboardRun(): DashboardRun {
       checksum: "a26b67fc5c7c086f47aa60d0bd753d24d4ee1f5323adf471f15891ad385c6e7b",
       createdAt: "2026-07-19T12:30:02.000Z",
     },
+    {
+      id: "ev_sls_audit",
+      kind: "artifact",
+      label: "SLS audit timeline",
+      uri: "sls://ap-southeast-1/autopilot-agent/run_demo_checkout_assurance",
+      checksum: "2f2e410e25d06c869f50e9b34a2a1281fe6a228daf13f6207b1f88bdc6f1d512",
+      createdAt: "2026-07-19T12:31:00.000Z",
+    },
   ];
+  const gateComment = buildGateComment(evidence);
 
   return {
     version: 7 + interaction.versionOffset,
@@ -251,6 +267,7 @@ export function getDemoDashboardRun(): DashboardRun {
       draftPrUrl: interaction.publicationUrl,
       canonical: true,
     },
+    gateComment,
     states: [
       {
         state: "FAILED",
@@ -355,6 +372,31 @@ export function applyDemoDashboardAction(action: unknown): DashboardRun {
     versionOffset: interaction.versionOffset + 1,
   };
   return getDemoDashboardRun();
+}
+
+function buildGateComment(evidence: DashboardEvidence[]): DashboardRun["gateComment"] {
+  const runUrl = "http://localhost:3000/assurance#run_demo_checkout_assurance";
+  const evidenceUrls = evidence
+    .filter((entry) => entry.uri.startsWith("oss://"))
+    .map((entry) => entry.uri);
+  const slsUrl = evidence.find((entry) => entry.uri.startsWith("sls://"))?.uri ?? "";
+  const draftPrUrl = "https://github.com/devonxjz/autopilot-agent/pull/demo-draft";
+  const body = [
+    "Phase 3 Level-B gate passed for `run_demo_checkout_assurance`.",
+    "",
+    `Run: ${runUrl}`,
+    `Evidence: ${evidenceUrls.join(", ")}`,
+    `SLS: ${slsUrl}`,
+    `Draft PR: ${draftPrUrl}`,
+  ].join("\n");
+
+  return {
+    body,
+    runUrl,
+    evidenceUrls,
+    slsUrl,
+    draftPrUrl,
+  };
 }
 
 export function isValidPullRequestUrl(value: string) {

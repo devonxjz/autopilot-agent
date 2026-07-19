@@ -335,6 +335,30 @@ export default function AssuranceDashboard() {
                 ) : null}
               </div>
             </Panel>
+
+            <Panel title="Gate Comment">
+              <div className="space-y-3 text-sm" data-testid="gate-comment">
+                <p className="whitespace-pre-wrap break-all rounded-md border border-zinc-800 bg-zinc-900 p-3 text-zinc-300">
+                  {run.gateComment.body}
+                </p>
+                <div className="grid min-w-0 gap-2">
+                  <a className="min-w-0 break-all text-cyan-300" href={run.gateComment.runUrl}>
+                    Demo Run: {run.gateComment.runUrl}
+                  </a>
+                  {run.gateComment.evidenceUrls.slice(0, 2).map((url) => (
+                    <a key={url} className="min-w-0 break-all text-cyan-300" href={url}>
+                      Evidence: {url}
+                    </a>
+                  ))}
+                  <a className="min-w-0 break-all text-cyan-300" href={run.gateComment.slsUrl}>
+                    SLS: {run.gateComment.slsUrl}
+                  </a>
+                  <a className="min-w-0 break-all text-cyan-300" href={run.gateComment.draftPrUrl}>
+                    Draft PR: {run.gateComment.draftPrUrl}
+                  </a>
+                </div>
+              </div>
+            </Panel>
           </aside>
         </section>
 
