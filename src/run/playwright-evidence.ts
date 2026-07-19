@@ -32,6 +32,7 @@ export interface PlaywrightEvidenceInput {
   outputDir?: string;
   timeoutMs?: number;
   maxOutputBytes?: number;
+  serverPort?: number;
   now?: () => string;
   env?: NodeJS.ProcessEnv;
 }
@@ -102,6 +103,7 @@ export async function executePlaywrightEvidence(
       ...process.env,
       ...input.env,
       CI: "1",
+      PLAYWRIGHT_PORT: String(input.serverPort ?? input.env?.PLAYWRIGHT_PORT ?? process.env.PLAYWRIGHT_PORT ?? 3000),
       PLAYWRIGHT_HTML_OPEN: "never",
     },
     timeoutMs,
