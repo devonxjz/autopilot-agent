@@ -149,6 +149,7 @@ export async function executePlaywrightEvidence(
     sourceDir: outputDir,
     uploader: input.uploader,
     capturedAt: completedAt,
+    commitSha: commitSha.stdout.trim() || "unknown",
   });
   const evidenceIds = uploads.evidence.map((evidence) => evidence.id);
   const task: Task = {
@@ -232,6 +233,7 @@ async function uploadEvidenceDirectory(input: {
   sourceDir: string;
   uploader: EvidenceUploader;
   capturedAt: string;
+  commitSha: string;
 }) {
   const files = await listFiles(input.sourceDir);
   const evidence: Evidence[] = [];
@@ -288,6 +290,7 @@ async function uploadEvidenceDirectory(input: {
         relativePath,
         envelopeContentType: uploaded.contentType,
         etag: uploaded.etag,
+        commitSha: input.commitSha,
       },
     });
   }

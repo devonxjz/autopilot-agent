@@ -46,6 +46,16 @@ export interface PlanCriterion {
   description: string;
 }
 
+export type CriterionEvaluationStatus = "PASS" | "FAIL" | "INCONCLUSIVE";
+
+export interface CriterionEvaluation {
+  criterionId: string;
+  status: CriterionEvaluationStatus;
+  rationale: string;
+  evidenceIds: EvidenceId[];
+  taskIds: TaskId[];
+}
+
 export interface PlanningLimits {
   maxTasks: number;
   maxModelCalls: number;
@@ -117,17 +127,56 @@ export interface EvidenceProvenance {
   metadata: Record<string, string | number | boolean | null>;
 }
 
+export interface EvidenceLink {
+  evidenceId: EvidenceId;
+  uri: string;
+}
+
 export interface Finding {
   id: FindingId;
   severity: "info" | "warning" | "blocking";
   title: string;
+  scope: string;
+  rationale: string;
   evidenceIds: EvidenceId[];
+  evidenceLinks: EvidenceLink[];
+}
+
+export interface TechnicalReport {
+  summary: string;
+  criteria: string[];
+  findings: string[];
+  unresolvedRisks: string[];
+}
+
+export interface VerifierMetadata {
+  policyVersion: string;
+  mode: "deterministic" | "qwen_assisted";
+  evaluatedAt: string;
+  evidenceCompleteness: number;
+  evidenceFreshness: number;
+  qwen?: {
+    provider?: string;
+    model?: string;
+    latencyMs?: number;
+    usage?: Record<string, number>;
+    decisionSummary?: string;
+  };
 }
 
 export interface ReleaseRecommendation {
-  decision: "release" | "hold" | "manual_review";
+  decision: "READY" | "NOT_READY" | "INCONCLUSIVE";
   rationale: string;
   findingIds: FindingId[];
+  criterionEvaluations: CriterionEvaluation[];
+  unresolvedRisks: string[];
+  confidence: {
+    evidenceCompleteness: number;
+    evidenceFreshness: number;
+    rationale: string;
+  };
+  report: TechnicalReport;
+  metadata: VerifierMetadata;
   createdAt: string;
 }
 
