@@ -57,6 +57,11 @@ export interface PlanningLimits {
 export type DeclaredTool = "git.diff" | "playwright.test";
 export type RetryClass = "none" | "idempotent" | "flaky-ui";
 export type RiskTier = "low" | "medium" | "high";
+export type ToolFailureClass =
+  | "timeout"
+  | "environment_failure"
+  | "assertion_failure"
+  | "transient_error";
 
 export interface ExpectedEvidence {
   kind: Evidence["kind"];
@@ -74,6 +79,9 @@ export interface Task {
   timeoutMs: number;
   retryClass: RetryClass;
   riskTier: RiskTier;
+  evidenceIds?: EvidenceId[];
+  evidenceProvenance?: EvidenceProvenance[];
+  failureClass?: ToolFailureClass;
 }
 
 export interface ToolInvocation {
@@ -93,6 +101,20 @@ export interface Evidence {
   uri: string;
   checksum: string;
   createdAt: string;
+}
+
+export interface EvidenceProvenance {
+  evidenceId: EvidenceId;
+  uri: string;
+  checksum: string;
+  capturedAt: string;
+  source: DeclaredTool;
+  localPath?: string;
+  ossKey?: string;
+  byteLength: number;
+  contentType: string;
+  originalChecksum?: string;
+  metadata: Record<string, string | number | boolean | null>;
 }
 
 export interface Finding {

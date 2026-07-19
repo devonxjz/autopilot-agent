@@ -32,6 +32,12 @@ test("coupon discount is preserved through checkout confirmation", async ({
     await page.getByRole("button", { name: "Checkout" }).click();
 
     await expect(page.getByTestId("order-total")).toHaveText("243.000 ₫");
+    const confirmationScreenshot = testInfo.outputPath("checkout-confirmation.png");
+    await page.screenshot({ path: confirmationScreenshot, fullPage: true });
+    await testInfo.attach("checkout-confirmation", {
+      path: confirmationScreenshot,
+      contentType: "image/png",
+    });
   } catch (error) {
     await testInfo.attach("concise-console.log", {
       body: consoleMessages.slice(-20).join("\n") || "No console messages.",
