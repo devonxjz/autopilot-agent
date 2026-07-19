@@ -15,6 +15,7 @@
 /playwright-report/
 /test-results/
 /data/issue21-local-oss/
+/data/issue23-local-oss/
 
 # next.js
 /.next/
@@ -26,6 +27,7 @@
 /dist-issue18
 /dist-issue19
 /dist-issue21
+/dist-issue23
 
 # misc
 .DS_Store
