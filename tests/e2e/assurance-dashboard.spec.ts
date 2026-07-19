@@ -8,7 +8,7 @@ test("@issue27 dashboard shows run state, evidence, and survives refresh", async
   await page.goto("/assurance");
 
   await expect(page.getByRole("heading", { name: "Assurance Run dashboard" })).toBeVisible();
-  await expect(page.getByText("run_demo_checkout_assurance")).toBeVisible();
+  await expect(page.getByText("run_demo_checkout_assurance", { exact: true })).toBeVisible();
   await expect(page.getByText("Known checkout regression path")).toBeVisible();
   await expect(page.getByText("Criteria normalized from objective.")).toBeVisible();
   await expect(page.getByText("Checkout regression reproduced.")).toBeVisible();
@@ -26,7 +26,7 @@ test("@issue27 dashboard shows run state, evidence, and survives refresh", async
   );
 
   await page.reload();
-  await expect(page.getByText("run_demo_checkout_assurance")).toBeVisible();
+  await expect(page.getByText("run_demo_checkout_assurance", { exact: true })).toBeVisible();
   await expect(page.getByTestId("run-objective")).toHaveText(
     "Confirm the dashboard keeps the user supplied release objective.",
   );
@@ -94,4 +94,42 @@ test("@issue28 expiry path blocks publication without implying a fix was publish
   await expect(page.getByTestId("publication-status")).toHaveText("REJECTED");
   await expect(page.getByText("Expired. No branch or Draft PR was published.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Approve Draft PR" })).toBeDisabled();
+});
+
+test("@issue29 rehearses the complete Level-B gate flow", async ({ page, request }) => {
+  await page.goto("/assurance");
+
+  await expect(page.getByText("NOT_READY")).toBeVisible();
+  await expect(page.getByText("Checkout confirmation loses the SAVE10 coupon discount.")).toBeVisible();
+  await expect(page.getByText("Before Playwright log")).toBeVisible();
+  await expect(page.getByText("After Playwright log")).toBeVisible();
+  await expect(page.getByText("SLS audit timeline")).toBeVisible();
+  await expect(page.getByText("Use the coupon-adjusted total when confirming checkout.")).toBeVisible();
+  await expect(page.getByTitle("VERIFIED")).toBeVisible();
+
+  await page.getByRole("button", { name: "Reject Draft PR" }).click();
+  await expect(page.getByTestId("approval-status")).toHaveText("REJECTED");
+  await expect(page.getByTestId("publication-status")).toHaveText("REJECTED");
+  await expect(page.getByText("Rejected. No branch or Draft PR was published.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Canonical Draft PR/ })).toHaveCount(0);
+
+  await request.post("/api/runs/demo", { data: { type: "reset" } });
+  await page.reload();
+  await page.getByRole("button", { name: "Approve Draft PR" }).click();
+  await expect(page.getByTestId("approval-status")).toHaveText("APPROVED");
+  await expect(page.getByTestId("publication-status")).toHaveText("PUBLISHED");
+  await request.post("/api/runs/demo", { data: { type: "approve" } });
+  await page.reload();
+  await expect(page.getByRole("link", { name: /Canonical Draft PR/ })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /Canonical Draft PR/ })).toHaveAttribute(
+    "href",
+    "https://github.com/devonxjz/autopilot-agent/pull/demo-draft",
+  );
+
+  const gateComment = page.getByTestId("gate-comment");
+  await expect(gateComment).toContainText("Phase 3 Level-B gate passed");
+  await expect(gateComment).toContainText("run_demo_checkout_assurance");
+  await expect(gateComment).toContainText("oss://autopilot-agent/runs/run_demo/evidence/before-summary.json");
+  await expect(gateComment).toContainText("sls://ap-southeast-1/autopilot-agent/run_demo_checkout_assurance");
+  await expect(gateComment).toContainText("https://github.com/devonxjz/autopilot-agent/pull/demo-draft");
 });

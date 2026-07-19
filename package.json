@@ -23,6 +23,7 @@
     "verify:issue26": "rm -rf dist-issue26 && tsc --project tsconfig.issue26.json && node --test \"dist-issue26/run/publisher.test.js\"",
     "verify:issue27": "PLAYWRIGHT_PORT=3027 playwright test tests/e2e/assurance-dashboard.spec.ts --grep @issue27",
     "verify:issue28": "PLAYWRIGHT_PORT=3028 playwright test tests/e2e/assurance-dashboard.spec.ts --grep @issue28",
+    "verify:issue29": "node --experimental-strip-types scripts/verify-issue29.mjs && PLAYWRIGHT_PORT=3029 playwright test tests/e2e/assurance-dashboard.spec.ts --grep @issue29",
     "smoke:qwen": "node scripts/qwen-smoke.mjs",
     "verify:phase1": "node scripts/verify-phase1.mjs",
     "verify:phase1:live:qwen": "node scripts/verify-phase1.mjs --live-qwen",
