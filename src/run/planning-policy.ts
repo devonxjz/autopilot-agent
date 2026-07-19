@@ -207,7 +207,10 @@ export function applyPlanningBudget(
     id: `finding_${stableDigest({ runId: checkpoint.run.id, decision }).slice(0, 20)}`,
     severity: "blocking",
     title: `Planning budget exceeded: ${decision.reasons.join("; ")}`,
+    scope: "planning-budget",
+    rationale: "The generated plan cannot be executed within the configured planning policy limits.",
     evidenceIds: [evidence.id],
+    evidenceLinks: [{ evidenceId: evidence.id, uri: evidence.uri }],
   };
   const withResult = withChecksum({
     ...checkpoint,
