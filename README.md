@@ -57,7 +57,9 @@ pnpm lint
 pnpm dev
 ```
 
-Once the application is running, you can access it in your browser to manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
+Once the application is running, you can access it in your browser. Use the top navigation bar to switch between:
+- **🛒 Reference Shop**: The main store demo page.
+- **🛡️ Assurance Dashboard**: Manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
 
 ## Author
 
