@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.issue19.json",
+  "compilerOptions": {
+    "outDir": "dist-issue21"
+  },
+  "include": ["src/run/**/*.ts", "src/change/**/*.ts"]
+}

@@ -1,0 +1,35 @@
+{
+  "issue": 29,
+  "parentIssue": 6,
+  "runId": "run_demo_checkout_assurance",
+  "recommendation": "NOT_READY",
+  "remediationProposal": {
+    "id": "remediation_checkout_total",
+    "status": "VERIFIED",
+    "diffChecksum": "91e11015bc8817ddf37ddb62a313029b47bce69ded8e2c02870366e96beb1529"
+  },
+  "rejectPath": {
+    "approval": "REJECTED",
+    "publication": "REJECTED",
+    "draftPrUrl": null
+  },
+  "approvePath": {
+    "approval": "APPROVED",
+    "publication": "PUBLISHED",
+    "draftPrUrl": "https://github.com/devonxjz/autopilot-agent/pull/demo-draft",
+    "retryDraftPrUrl": "https://github.com/devonxjz/autopilot-agent/pull/demo-draft",
+    "idempotent": true
+  },
+  "auditTrail": {
+    "gateComment": "Phase 3 Level-B gate passed for `run_demo_checkout_assurance`.\n\nRun: http://localhost:3000/assurance#run_demo_checkout_assurance\nEvidence: oss://autopilot-agent/runs/run_demo/evidence/before-summary.json, oss://autopilot-agent/runs/run_demo/evidence/checkout-failure.png, oss://autopilot-agent/runs/run_demo/evidence/after-summary.json, oss://autopilot-agent/runs/run_demo/evidence/trace.zip\nSLS: sls://ap-southeast-1/autopilot-agent/run_demo_checkout_assurance\nDraft PR: https://github.com/devonxjz/autopilot-agent/pull/demo-draft",
+    "runUrl": "http://localhost:3000/assurance#run_demo_checkout_assurance",
+    "ossEvidenceUrls": [
+      "oss://autopilot-agent/runs/run_demo/evidence/before-summary.json",
+      "oss://autopilot-agent/runs/run_demo/evidence/checkout-failure.png",
+      "oss://autopilot-agent/runs/run_demo/evidence/after-summary.json",
+      "oss://autopilot-agent/runs/run_demo/evidence/trace.zip"
+    ],
+    "slsUrl": "sls://ap-southeast-1/autopilot-agent/run_demo_checkout_assurance"
+  },
+  "capturedAt": "2026-07-19T12:31:00.000Z"
+}

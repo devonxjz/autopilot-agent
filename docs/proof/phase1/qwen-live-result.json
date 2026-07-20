@@ -1,0 +1,14 @@
+{
+  "provider": "Qwen Model Studio",
+  "gateway": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+  "model": "qwen-plus",
+  "requestId": "2e844176-7dda-9ce5-9576-9f5ea1913b27",
+  "fixtureId": "RAS-VN-0B6S0",
+  "responseChecksum": "5c57ceefe153f24605b4e435da25225593f1c2b9e9dcfabc31a1786c765cc886",
+  "structuredKeys": [
+    "evidenceReferences",
+    "findings",
+    "recommendation"
+  ],
+  "capturedAt": "2026-07-18T15:32:49.374Z"
+}

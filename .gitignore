@@ -1,0 +1,60 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+/data/issue21-local-oss/
+/data/issue23-local-oss/
+/data/issue24-local-oss/
+/data/issue25-local-oss/
+/data/issue26-local-oss/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/dist
+/dist-issue18
+/dist-issue19
+/dist-issue21
+/dist-issue22
+/dist-issue23
+/dist-issue24
+/dist-issue25
+/dist-issue26
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.codegraph/

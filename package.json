@@ -1,0 +1,52 @@
+{
+  "name": "autopilot-agent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node .next/standalone/server.js",
+    "lint": "eslint",
+    "test:e2e": "playwright test",
+    "test:e2e:checkout": "playwright test tests/e2e/checkout-coupon.spec.ts",
+    "verify:phase0": "node scripts/verify-phase0.mjs",
+    "verify:issue16": "node --experimental-strip-types scripts/verify-issue16.mjs",
+    "verify:qwen": "node scripts/verify-qwen-gateway.mjs",
+    "verify:issue18": "tsc --project tsconfig.issue18.json && node --test \"dist-issue18/**/*.test.js\"",
+    "verify:issue20": "pnpm verify:issue18",
+    "verify:issue19": "tsc --project tsconfig.issue19.json && node --test \"dist-issue19/change/**/*.test.js\"",
+    "verify:issue21": "tsc --project tsconfig.issue21.json && node --test \"dist-issue21/**/*.test.js\" && node --experimental-strip-types scripts/verify-issue21.mjs",
+    "verify:issue22": "tsc --project tsconfig.issue22.json && node --test \"dist-issue22/**/*.test.js\"",
+    "verify:issue23": "rm -rf dist-issue23 && tsc --project tsconfig.issue23.json && node --test \"dist-issue23/**/*.test.js\" && node scripts/verify-issue23.mjs",
+    "verify:issue24": "tsc --project tsconfig.issue24.json && node --test \"dist-issue24/**/*.test.js\" && node scripts/verify-issue24.mjs",
+    "verify:issue25": "rm -rf dist-issue25 && tsc --project tsconfig.issue25.json && node --test \"dist-issue25/run/approval.test.js\"",
+    "verify:issue26": "rm -rf dist-issue26 && tsc --project tsconfig.issue26.json && node --test \"dist-issue26/run/publisher.test.js\"",
+    "verify:issue27": "PLAYWRIGHT_PORT=3027 playwright test tests/e2e/assurance-dashboard.spec.ts --grep @issue27",
+    "verify:issue28": "PLAYWRIGHT_PORT=3028 playwright test tests/e2e/assurance-dashboard.spec.ts --grep @issue28",
+    "verify:issue29": "node --experimental-strip-types scripts/verify-issue29.mjs && PLAYWRIGHT_PORT=3029 playwright test tests/e2e/assurance-dashboard.spec.ts --grep @issue29",
+    "smoke:qwen": "node scripts/qwen-smoke.mjs",
+    "verify:phase1": "node scripts/verify-phase1.mjs",
+    "verify:phase1:live:qwen": "node scripts/verify-phase1.mjs --live-qwen",
+    "secret:scan": "node scripts/secret-scan.mjs",
+    "deploy:image:build": "node scripts/build-fc3-image.mjs",
+    "deploy:fc3": "node scripts/deploy-fc3.mjs",
+    "changeset": "changeset"
+  },
+  "dependencies": {
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@playwright/test": "^1.61.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

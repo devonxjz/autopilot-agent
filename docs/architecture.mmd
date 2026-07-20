@@ -1,0 +1,14 @@
+flowchart LR
+  Judge[Judge Browser] --> Next[Next.js App]
+  Next --> Agent[Release Assurance Agent]
+  Agent --> Qwen[Qwen Model Studio]
+  Agent --> GitHub[GitHub Issues and Pull Requests]
+  Agent --> Workspace[Temporary Test Workspace]
+  Workspace --> Playwright[Playwright Regression Check]
+  Playwright --> OSS[Alibaba OSS Evidence Store]
+  Agent --> SLS[Alibaba SLS Logs]
+  ACR[Alibaba ACR Image] --> FC3[Alibaba FC3 Backend]
+  FC3 --> Agent
+  OSS --> Evidence[Evidence Ledger]
+  SLS --> Evidence
+  Evidence --> Next

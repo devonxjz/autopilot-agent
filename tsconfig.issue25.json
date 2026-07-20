@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.issue24.json",
+  "compilerOptions": {
+    "outDir": "dist-issue25"
+  },
+  "include": ["src/run/**/*.ts", "src/change/contracts.ts"]
+}
+
