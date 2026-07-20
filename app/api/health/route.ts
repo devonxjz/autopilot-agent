@@ -1,6 +1,6 @@
 import packageJson from "@/package.json";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 function deploymentValue(name: string, fallback = "unknown") {
   const value = process.env[name]?.trim();

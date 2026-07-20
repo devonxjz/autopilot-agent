@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { applyDemoDashboardAction, getDemoDashboardRun } from "@/src/run/demo-dashboard";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export function GET() {
   return NextResponse.json(getDemoDashboardRun(), {
