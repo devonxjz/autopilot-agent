@@ -61,10 +61,6 @@ Once the application is running, you can access it in your browser. Use the top 
 - **🛒 Reference Shop**: The main store demo page.
 - **🛡️ Assurance Dashboard**: Manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
 
-## Updates During Submission Period (After May 26)
-
-This project was built and significantly evolved during the submission period to automate release assurance workflows. Key updates include: creating the Next.js `Assurance Dashboard`, integrating **Qwen Model Studio** for automated evidence analysis and risk assessment, implementing the `Human-in-the-loop` approval gate, and setting up infrastructure integrations with **Alibaba Cloud (OSS, SLS, FC3)** and Playwright regression checks.
-
 ## Author
 
 This project was developed by **devonxjz**.
