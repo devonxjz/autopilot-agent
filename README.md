@@ -35,11 +35,11 @@ The system is designed with a flexible architecture comprising:
 - **Cloud Infrastructure (Alibaba Cloud)**: The backend can be deployed on Function Compute (FC3), using Object Storage Service (OSS) to store evidence, and Simple Log Service (SLS) to monitor the system.
 - **Test Workspace**: Integrates with Playwright to run automated regression checks.
 
-## Usage
+## Quickstart
 
 You can run the system locally via a "safe fallback demo" mode. This mode uses sample configurations that do not require actual connections to cloud services, allowing you to easily experience the workflow.
 
-**Setup:**
+**Setup & Verification:**
 ```bash
 # Install required dependencies
 pnpm install
@@ -47,7 +47,9 @@ pnpm install
 # Copy the environment file (uses empty default values for cloud)
 cp .env.example .env.local
 
-# Run basic checks
+# Run verification checks
+pnpm verify:phase0
+pnpm verify:phase1
 pnpm secret:scan
 pnpm lint
 
@@ -56,6 +58,14 @@ pnpm dev
 ```
 
 Once the application is running, you can access it in your browser to manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
+
+## Phase 0
+
+Phase 0 freezes the MVP contract, architecture checklist, secret rules, and public repository baseline.
+
+## Phase 1
+
+Phase 1 gates the Reference Shop deterministic fixture and live cloud foundation.
 
 ## Author
 
