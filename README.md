@@ -1,102 +1,65 @@
 # Autopilot Agent
 
-Release Assurance Autopilot giúp đội phần mềm kiểm chứng một thay đổi từ yêu cầu đến bằng chứng và khuyến nghị phát hành, với human-in-the-loop tại các hành động rủi ro.
+Release Assurance Autopilot helps software teams verify a change from request to evidence and release recommendation, with a strict human-in-the-loop requirement for risky actions.
 
-## Phase 0
+![System Overview](./public/sys.png)
 
-Phase 0 freezes the MVP contract and public repository baseline for issue #3.
+## Why was this project created?
 
-- [Frozen demo contract](./docs/demo-contract.md)
-- [Architecture and proof checklist](./docs/architecture-proof-checklist.md)
-- [Architecture diagram source](./docs/architecture.mmd)
-- [Secret rules](./docs/secret-rules.md)
-- [Alibaba FC3 deployment runbook](./docs/fc3-deployment.md)
-- Required credential names are documented in [`.env.example`](./.env.example)
+Software development teams often spend a significant amount of time manually verifying changes (Pull Requests, Issues) before releasing them to production. Hidden risks, missing test evidence (logs, tests), or overlooked safety policies can lead to severe consequences.
 
-The judge-visible demo scenario is Reference Shop release evidence pack `RAS-VN-0B6S0`. The MVP must produce a release-readiness recommendation, distinguish mocked evidence from live integrations, and require human approval before risky external actions.
+Autopilot Agent solves this problem by providing an automated workflow to collect test evidence, assess risks, and produce release recommendations. The system helps Software Engineers, Release Managers, and QA Engineers make faster, more accurate, and safer decisions. Most importantly, the system **never automatically executes** risky actions; it always pauses to request human approval (Human-in-the-loop).
 
-## Phase 1
+## System Architecture
 
-Phase 1 gates the Reference Shop deterministic fixture and live cloud foundation for issue #17.
-
-- [Reference journey proof](./docs/proof/phase1/reference-journeys.md)
-- [Qwen gateway capture template](./docs/proof/phase1/qwen-gateway-proof.md)
-- [Alibaba Cloud capture template](./docs/proof/phase1/alibaba-cloud-proof.md)
-- [Health capture template](./docs/proof/phase1/health-proof.md)
-- [Gate comment draft](./docs/proof/phase1/gate-comment.md)
-
-Run the local Phase 1 evidence check before linking the gate comment:
-
-```bash
-pnpm verify:phase1
-pnpm verify:phase1:live:qwen
+```mermaid
+flowchart LR
+  Judge[Judge Browser] --> Next[Next.js App]
+  Next --> Agent[Release Assurance Agent]
+  Agent --> Qwen[Qwen Model Studio]
+  Agent --> GitHub[GitHub Issues and Pull Requests]
+  Agent --> Workspace[Temporary Test Workspace]
+  Workspace --> Playwright[Playwright Regression Check]
+  Playwright --> OSS[Alibaba OSS Evidence Store]
+  Agent --> SLS[Alibaba SLS Logs]
+  ACR[Alibaba ACR Image] --> FC3[Alibaba FC3 Backend]
+  FC3 --> Agent
+  OSS --> Evidence[Evidence Ledger]
+  SLS --> Evidence
+  Evidence --> Next
 ```
 
-## Quickstart
+The system is designed with a flexible architecture comprising:
+- **Frontend/Backend**: A Next.js application that manages the user interface and orchestrates the workflow.
+- **Agent Reasoning**: Utilizes an AI model (Qwen Model Studio) to analyze evidence and make decisions.
+- **Cloud Infrastructure (Alibaba Cloud)**: The backend can be deployed on Function Compute (FC3), using Object Storage Service (OSS) to store evidence, and Simple Log Service (SLS) to monitor the system.
+- **Test Workspace**: Integrates with Playwright to run automated regression checks.
 
+## Usage
+
+You can run the system locally via a "safe fallback demo" mode. This mode uses sample configurations that do not require actual connections to cloud services, allowing you to easily experience the workflow.
+
+**Setup:**
 ```bash
+# Install required dependencies
 pnpm install
+
+# Copy the environment file (uses empty default values for cloud)
 cp .env.example .env.local
-pnpm verify:phase0
-pnpm verify:phase1
+
+# Run basic checks
 pnpm secret:scan
 pnpm lint
+
+# Start the application
 pnpm dev
 ```
 
-Use empty values in `.env.local` for the deterministic fixture path. Add real credentials only when testing live Qwen, GitHub, or Alibaba Cloud integrations.
+Once the application is running, you can access it in your browser to manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
 
-## Issue 16 Proof
+## Author
 
-The backend exposes `GET /api/proof/health` to report OSS/SLS readiness, emit a correlated `proof.health` log event, and surface the incoming Function Compute request ID without returning secrets.
+This project was developed by **devonxjz**.
 
-- [OSS/SLS proof and retention procedure](./docs/proof/issue-16/alibaba-oss-sls-retention.md)
-
-Run the static proof check locally:
-
-```bash
-pnpm verify:issue16
-```
-
-Run the live OSS and SLS proof only in an Alibaba-configured environment:
-
-```bash
-pnpm verify:issue16 -- --live --live-sls
-```
-
-## Project References
-
-- [Project overview và lộ trình xây dựng](./PROJECT_OVERVIEW.md)
-- [Ngôn ngữ domain](./CONTEXT.md)
-- [ADR 001 — Tổng quan ban đầu](./docs/adr/001-proj-overview.md)
-- [ADR 002 — Workflow agent ban đầu](./docs/adr/002-workflow-agent.md)
-
-## Assurance Run Checkpoints
-
-Issue #18 adds the minimum typed Assurance Run contracts and resumable checkpoint storage.
-The default checkpoint implementation writes JSON objects under an OSS-style prefix:
-
-```text
-oss/runs/<runId>/checkpoints/latest.json
-oss/runs/<runId>/checkpoints/<version>.json
-oss/runs/<runId>/events/<sequence>-<eventId>.json
-oss/runs/<runId>/read-model.json
-```
-
-This works without a cloud bucket by using `FileCheckpointStore` against local disk. The same prefix layout is migration-friendly for Alibaba OSS or an S3-compatible free OSS option such as MinIO once bucket creation is available.
-
-Run the issue #18 verification locally:
-
-```bash
-pnpm verify:issue18
-```
-
-## GitHub PR Change Ingestion
-
-Issue #19 adds a server-side GitHub Pull Request ingestion path that validates supported repository URLs, resolves immutable PR metadata, stores a sanitized Change snapshot, and checks out the exact head commit in a unique temporary workspace. The GitHub token remains a server-side input and is not included in the Change snapshot.
-
-Run the issue #19 verification locally:
-
-```bash
-pnpm verify:issue19
-```
+---
+*Note: This is a Minimum Viable Product (MVP). The system is designed with a safety boundary and requires human approval for any action that mutates environment state.*
