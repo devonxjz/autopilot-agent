@@ -59,14 +59,6 @@ pnpm dev
 
 Once the application is running, you can access it in your browser to manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
 
-## Phase 0
-
-Phase 0 freezes the MVP contract, architecture checklist, secret rules, and public repository baseline.
-
-## Phase 1
-
-Phase 1 gates the Reference Shop deterministic fixture and live cloud foundation.
-
 ## Author
 
 This project was developed by **devonxjz**.
