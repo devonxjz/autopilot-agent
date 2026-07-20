@@ -29,7 +29,8 @@
     "verify:phase1:live:qwen": "node scripts/verify-phase1.mjs --live-qwen",
     "secret:scan": "node scripts/secret-scan.mjs",
     "deploy:image:build": "node scripts/build-fc3-image.mjs",
-    "deploy:fc3": "node scripts/deploy-fc3.mjs"
+    "deploy:fc3": "node scripts/deploy-fc3.mjs",
+    "changeset": "changeset"
   },
   "dependencies": {
     "next": "16.2.10",
@@ -37,6 +38,7 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
