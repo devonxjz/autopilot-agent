@@ -7,7 +7,6 @@ import {
 import { getProofReadiness } from "@/lib/alibaba/readiness";
 
 export const runtime = "nodejs";
-export const dynamic = "force-static";
 
 export async function GET(request: NextRequest) {
   const correlation = createCorrelationContext(request);
