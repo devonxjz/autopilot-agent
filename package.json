@@ -30,6 +30,8 @@
     "secret:scan": "node scripts/secret-scan.mjs",
     "deploy:image:build": "node scripts/build-fc3-image.mjs",
     "deploy:fc3": "node scripts/deploy-fc3.mjs",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down --volumes --remove-orphans --rmi local",
     "changeset": "changeset"
   },
   "dependencies": {

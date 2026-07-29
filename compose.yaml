@@ -1,0 +1,14 @@
+name: autopilot-agent
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        APP_COMMIT_SHA: ${APP_COMMIT_SHA:-local}
+    environment:
+      APP_COMMIT_SHA: ${APP_COMMIT_SHA:-local}
+      APP_ENV: ${APP_ENV:-local}
+      ALIBABA_CLOUD_REGION: ${ALIBABA_CLOUD_REGION:-ap-southeast-1}
+    ports:
+      - "3000:3000"

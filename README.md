@@ -61,6 +61,15 @@ Once the application is running, you can access it in your browser. Use the top 
 - **🛒 Reference Shop**: The main store demo page.
 - **🛡️ Assurance Dashboard**: Manage Assurance Runs, view automatically collected evidence, and Approve/Reject recommendations.
 
+### Docker local environment
+
+```bash
+pnpm docker:up
+pnpm docker:down
+```
+
+`pnpm docker:down` removes this project's containers, network, named and anonymous volumes, and locally-built Compose images. It does not remove Docker resources belonging to other projects.
+
 ## Author
 
 This project was developed by **devonxjz**.
