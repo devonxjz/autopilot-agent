@@ -40,7 +40,9 @@ export default function Home() {
   }
 
   function checkout() {
-    setConfirmationTotal(total);
+    // Intentional test fixture: recreate the known regression where checkout
+    // confirms the subtotal and drops the previously applied coupon discount.
+    setConfirmationTotal(subtotal);
   }
 
   return (
